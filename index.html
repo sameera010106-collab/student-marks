@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Student Result Calculator</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(-45deg, #6a11cb, #2575fc, #ff6a00, #ee0979);
+        background-size: 400% 400%;
+        animation: gradientBG 10s ease infinite;
+    }
+
+    @keyframes gradientBG {
+        0% {background-position: 0% 50%;}
+        50% {background-position: 100% 50%;}
+        100% {background-position: 0% 50%;}
+    }
+
+    .container {
+        width: 350px;
+        padding: 30px;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(15px);
+        box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        text-align: center;
+        color: white;
+    }
+
+    h2 {
+        margin-bottom: 20px;
+    }
+
+    input {
+        width: 100%;
+        padding: 10px;
+        margin: 8px 0;
+        border: none;
+        border-radius: 8px;
+        outline: none;
+        font-size: 15px;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        margin-top: 15px;
+        border: none;
+        border-radius: 10px;
+        background: #00c9a7;
+        color: white;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #00a88a;
+        transform: scale(1.05);
+    }
+
+    .result {
+        margin-top: 20px;
+        font-size: 18px;
+        font-weight: bold;
+        line-height: 1.5;
+    }
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Result Calculator</h2>
+
+    <input type="number" id="sub1" placeholder="Subject 1 Marks">
+    <input type="number" id="sub2" placeholder="Subject 2 Marks">
+    <input type="number" id="sub3" placeholder="Subject 3 Marks">
+    <input type="number" id="sub4" placeholder="Subject 4 Marks">
+    <input type="number" id="sub5" placeholder="Subject 5 Marks">
+
+    <button onclick="calculateResult()">Calculate Result</button>
+
+    <div id="result" class="result"></div>
+</div>
+
+<script>
+function calculateResult() {
+    let marks = [];
+    let isFail = false;
+
+    for (let i = 1; i <= 5; i++) {
+        let val = document.getElementById("sub" + i).value.trim();
+
+        if (val === "") {
+            alert("Enter all subject marks");
+            return;
+        }
+
+        let num = Number(val);
+
+        if (isNaN(num) || num < 0 || num > 100) {
+            alert("Marks must be between 0 and 100");
+            return;
+        }
+
+        if (num < 35) isFail = true;
+
+        marks.push(num);
+    }
+
+    let total = marks.reduce((a, b) => a + b, 0);
+    let percentage = total / marks.length;
+
+    let grade = "";
+
+    if (isFail) grade = "Fail";
+    else if (percentage >= 90) grade = "A+";
+    else if (percentage >= 75) grade = "A";
+    else if (percentage >= 60) grade = "B";
+    else if (percentage >= 50) grade = "C";
+    else grade = "Fail";
+
+    document.getElementById("result").innerHTML =
+        `Total: ${total} <br>
+         Percentage: ${percentage.toFixed(2)}% <br>
+         Grade: ${grade}`;
+}
+</script>
+
+</body>
+</html>
